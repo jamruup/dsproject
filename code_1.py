@@ -20,8 +20,9 @@ df["year_added"] = df["year_added"].round().astype("Int64")
 # Titles that have multiple countries need to be exploded (chart2)
 # else value_counts will make multiple countries count as one
 
-df_exploded_countries = df.assign(country=df["country"].str.split(",")).explode("country").reset_index(drop=True)
+df_exploded_countries = df.assign(country=df["country"].str.split(",").str.strip()).explode("country").reset_index(drop=True)
 df_country = df_exploded_countries["country"]
+print(df_country.head(10))
 
 # Count top 10 (chart2)
 top_countries = df_country.value_counts().head(10)
@@ -38,12 +39,12 @@ df["age_at_add"] = df["year_added"] - df["release_year"]
 # chart 1
 # Plot bar chart using subset
 trend = df.groupby(["year_added", "type"]).size().unstack(fill_value=0)
-trend.plot(kind="bar", stacked=True, figsize=(12, 6), title="Trends in Content Type Growth")
+trend.plot(kind="bar", stacked=True, figsize=(12, 6), title="Trends in Content Type Growth", color=["#043f77", "#7DAFB3"])
 plt.title("Netflix 2021 Catalogue: Trends in Content Type")
 plt.xlabel("Year Added")
 plt.ylabel("Count")
 # bbox makes sure everything fits, dpi higher resolution
-# plt.savefig("content_type_growth.png", dpi=300, bbox_inches="tight")
+plt.savefig("content_type_growth.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # chart 2 
@@ -53,6 +54,8 @@ df_copy["country"] = df_copy["country"].str.split(",")
 df_copy["listed_in"] = df_copy["listed_in"].str.split(",")
 # also drop na values
 df_copy = df_copy.explode("country").explode("listed_in").dropna(subset=["country", "listed_in"])
+# Strip whitespace to avoid duplicates
+df_copy["country"] = df_copy["country"].str.strip()
 
 # Get data to a country x genre matrix
 top_10_countries = df_copy["country"].value_counts().head(10).index
@@ -74,7 +77,7 @@ plt.title("Top 10 Content Producing Countries and their Genre Preferences")
 plt.xlabel("Genre")
 plt.ylabel("Country")
 # And to make sure nothing is cropped out (the title was originally) we use bbox_inches="tight"
-# plt.savefig("heatmap.png", dpi=300, bbox_inches="tight")
+plt.savefig("heatmap.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # chart 3

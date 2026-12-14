@@ -35,6 +35,9 @@ top_genres = df_genre.value_counts().head(10)
 # Column for age of content when it was added to Netflix (chart3)
 df["age_at_add"] = df["year_added"] - df["release_year"]
 
+# Removing negative values in the graph (chart3)
+df_age = df[df["age_at_add"] >= 0].copy()
+
 # chart time
 # chart 1
 # Plot bar chart using subset
@@ -82,7 +85,7 @@ plt.show()
 
 # chart 3
 # Plot the histogram
-sns.histplot(data=df, x="age_at_add", bins=30, kde=True, palette="viridis")
+sns.histplot(data=df_age, x="age_at_add", bins=30, kde=True, palette="viridis")
 plt.xlabel("Years Between Release and Netflix Addition")
 plt.ylabel("Number of Titles")
 plt.title("Freshness of Netflix's Catalogue")

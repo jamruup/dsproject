@@ -47,7 +47,7 @@ plt.title("Netflix 2021 Catalogue: Trends in Content Type")
 plt.xlabel("Year Added")
 plt.ylabel("Count")
 # bbox makes sure everything fits, dpi higher resolution
-plt.savefig("content_type_growth.png", dpi=300, bbox_inches="tight")
+plt.savefig("content_type_growth_bar.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # chart 2 
@@ -80,7 +80,7 @@ plt.title("Top 10 Content Producing Countries and their Genre Preferences")
 plt.xlabel("Genre")
 plt.ylabel("Country")
 # And to make sure nothing is cropped out (the title was originally) we use bbox_inches="tight"
-plt.savefig("heatmap.png", dpi=300, bbox_inches="tight")
+plt.savefig("genre_preferences_heatmap.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # chart 3
@@ -90,5 +90,5 @@ plt.xlabel("Years Between Release and Netflix Addition")
 plt.ylabel("Number of Titles")
 plt.title("Freshness of Netflix's Catalogue")
 plt.tight_layout()
-plt.savefig("chart3_context_age.png", dpi=300, bbox_inches="tight")
+plt.savefig("freshness_histogram.png", dpi=300, bbox_inches="tight")
 plt.show() 

@@ -59,6 +59,7 @@ df_copy["listed_in"] = df_copy["listed_in"].str.split(",")
 df_copy = df_copy.explode("country").explode("listed_in").dropna(subset=["country", "listed_in"])
 # Strip whitespace to avoid duplicates
 df_copy["country"] = df_copy["country"].str.strip()
+df_copy["listed_in"] = df_copy["listed_in"].str.strip()
 
 # Get data to a country x genre matrix
 top_10_countries = df_copy["country"].value_counts().head(10).index
@@ -86,6 +87,7 @@ plt.show()
 # chart 3
 # Plot the histogram
 sns.histplot(data=df_age, x="age_at_add", bins=30, kde=True, palette="viridis")
+plt.xlim(0, 30)
 plt.xlabel("Years Between Release and Netflix Addition")
 plt.ylabel("Number of Titles")
 plt.title("Freshness of Netflix's Catalogue")
